@@ -56,11 +56,11 @@ export const projects: Project[] = [
       "Knot by Passant sells handmade macrame pieces in Egypt. We built her online store: a full catalog, a page for every product, and a dashboard where she adds products herself.",
     descriptionAr:
       "Knot by Passant براند مكرمية هاند ميد في مصر. عملنا لها متجر أونلاين: كتالوج كامل، صفحة لكل منتج، ولوحة تحكم بتضيف منها المنتجات بنفسها.",
-    // From Passant's words in the Knot before/after Reel.
+    // From Passant's spoken words in the Knot before/after Reel.
     challenge:
-      "Before the site, every order came through WhatsApp and Facebook.",
+      "Before the site, every order had to go through WhatsApp or Facebook, and Passant kept answering the same price questions all day.",
     challengeAr:
-      "قبل الموقع، كل أوردر كان على الواتساب والفيسبوك.",
+      "قبل الموقع، كل أوردر كان لازم يعدّي على الواتساب أو الفيسبوك، وبسنت فضلت ترد على نفس أسئلة الأسعار طول الوقت.",
     solution:
       "An online store with a catalog and a page for every product, on its own domain, knotbypassant.com, plus a dashboard where Passant adds and edits products without needing us.",
     solutionAr:
@@ -68,12 +68,12 @@ export const projects: Project[] = [
     // From Passant's words in the Reel.
     // TODO(kholoud): add one real number from Passant (orders from the site, or time saved) when she has it.
     results: [
-      "Anyone who wants to browse can browse on their own.",
-      "Anyone who wants to buy chooses and orders on their own.",
+      "Customers browse the site and buy without Passant answering every message.",
+      "Anyone asking about a price finds it on the site.",
     ],
     resultsAr: [
-      "اللي عايز يتفرج بيتفرج لوحده.",
-      "واللي عايز يشتري بيختار ويطلب لوحده.",
+      "الناس بتدخل الموقع وبتشتري من غير ما بسنت ترد على كل رسالة.",
+      "اللي عايز يعرف السعر بيلاقيه على الموقع.",
     ],
     technologies: ["React", "Vite", "Node.js", "Supabase"],
     services: ["ecommerce-development", "web-development", "ui-ux-design"],
@@ -87,8 +87,8 @@ export const projects: Project[] = [
       duration: "About a week",
       durationAr: "حوالي أسبوع",
       quote: {
-        text: "The website made things easier.",
-        textAr: "الويبسايت سهّل الموضوع.",
+        text: "The website made it easier. Anyone who wants to browse just browses, and anyone who wants to ask about a price sees it on the website. They don't have to ask me and I don't have to keep answering.",
+        textAr: "الويب سايت سهّل الموضوع ده. بقى أي حد عايز يدخل يتفرج هيتفرج وخلاص، واللي عايز يسأل عن السعر هيدخل يشوف السعر على الويب سايت، مش هيدخل يسألني وأفضل أجاوب.",
         author: "Passant, owner of Knot by Passant",
         authorAr: "بسنت، صاحبة Knot by Passant",
       },
