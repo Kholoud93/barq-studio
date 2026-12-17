@@ -171,7 +171,12 @@ export const pricingFaqs: ServiceFaq[] = [
     answerAr:
       "باقة بداية حوالي أسبوع، ومتجر يبيع من أسبوعين لـ 3، والنظام حسب النطاق اللي بنتفق عليه بعد جلسة فهم.",
   },
-  // TODO(kholoud): add a FAQ on how a project is paid (deposit and instalments) once decided.
+  {
+    question: "How do I pay for the project?",
+    questionAr: "بدفع المشروع إزاي؟",
+    answer: "A 30% deposit to start, and the rest when you receive the project.",
+    answerAr: "30% مقدم عشان نبدأ، والباقي بعد الاستلام.",
+  },
   {
     question: "What if I want changes after delivery?",
     questionAr: "لو عايز تعديلات بعد التسليم؟",
