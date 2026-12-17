@@ -129,7 +129,7 @@ export function HeroSection() {
                 size="lg"
                 className="w-full border-primary/25 bg-secondary/40 backdrop-blur-md sm:w-auto"
               >
-                <Link href="/services" className="rtl:flex-row-reverse">
+                <Link href="/pricing" className="rtl:flex-row-reverse">
                   <Play className="h-4 w-4 fill-current" />
                   {t.hero.cta2}
                 </Link>

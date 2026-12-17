@@ -13,6 +13,8 @@ export interface BlogPost {
   image: string;
   relatedServices: string[];
   keywords: string[];
+  /** Shows a link to /pricing right after the first paragraph. */
+  linksToPricing?: boolean;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -91,6 +93,7 @@ export const blogPosts: BlogPost[] = [
     image: "/services/web.jpg",
     relatedServices: ["web-development", "ui-ux-design"],
     keywords: ["website cost Egypt", "سعر تصميم موقع في مصر", "تكلفة موقع إلكتروني"],
+    linksToPricing: true,
     content: [
       "Website cost in Egypt varies widely because projects are not identical. A simple landing page and a multi-language service platform are different products.",
       "The main cost drivers are design depth, number of pages, custom features, integrations, content readiness, and ongoing support expectations.",

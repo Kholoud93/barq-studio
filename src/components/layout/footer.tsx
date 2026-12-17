@@ -31,6 +31,7 @@ export function Footer() {
       { href: "/about", label: t.footer.aboutUs },
       { href: "/services", label: t.nav.services },
       { href: "/portfolio", label: t.nav.projects },
+      { href: "/pricing", label: t.nav.pricing },
       { href: "/blog", label: t.footer.insights },
       { href: "/contact", label: t.nav.contact },
     ],
