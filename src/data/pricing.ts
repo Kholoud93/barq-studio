@@ -105,12 +105,14 @@ export const pricingPackages: PricingPackage[] = [
       "Team permissions and reports",
       "Team training",
       "Built around the way you work",
+      "Domain for the first year, plus hosting",
     ],
     includedAr: [
       "CRM أو نظام أوردرات ومخزون أو عيادة",
       "صلاحيات للفريق وتقارير",
       "تدريب للفريق",
       "مبني على طريقة شغلك",
+      "دومين أول سنة واستضافة",
     ],
     notIncluded: ["Mobile app"],
     notIncludedAr: ["تطبيق موبايل"],
@@ -205,6 +207,14 @@ export const pricingFaqs: ServiceFaq[] = [
     answer:
       "You do. The site and the domain stay yours, even if you cancel the monthly plan.",
     answerAr: "ملكك انت. الموقع والدومين بيفضلوا ملكك، حتى لو لغيت الباقة الشهرية.",
+  },
+  {
+    question: "Who renews the domain after the first year?",
+    questionAr: "مين بيجدد الدومين بعد أول سنة؟",
+    answer:
+      "The first year is included in every package, and the domain is registered in your name. After that, renewal is included in «Barq with you». Without the plan, you renew it yourself, usually 600 to 1,200 EGP a year.",
+    answerAr:
+      "أول سنة جوه سعر الباقة، والدومين بيتسجّل باسمك. بعد كده التجديد جوه باقة «برق معاك». ولو مش مشترك فيها، بتجدده بنفسك، وده غالبًا من 600 لـ 1,200 ج في السنة.",
   },
   {
     question: "What happens after delivery?",
