@@ -164,7 +164,7 @@ export const projects: Project[] = [
     services: ["crm-development", "web-development", "ui-ux-design"],
     featured: true,
     image: "/projects/nazzamha-cover.jpg",
-    // TODO: add externalUrl once the live domain is confirmed.
+    externalUrl: "https://nazzamha.com",
     seoTitle: "Nazzamha booking and management system | Product by BARQ STUDIO",
     seoDescription:
       "Nazzamha is a booking and management system by BARQ STUDIO for centers, law firms, gyms and coaches: calendar, attendance, payments, reports and online booking in Arabic and English.",
