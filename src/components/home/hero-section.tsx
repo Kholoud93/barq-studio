@@ -137,6 +137,20 @@ export function HeroSection() {
             </Magnetic>
           </motion.div>
 
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.3, ease: easeOutExpo }}
+            className="mt-6 text-sm text-foreground/85"
+          >
+            <Link
+              href="/portfolio/knot-by-passant"
+              className="underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
+            >
+              {t.hero.proof}
+            </Link>
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
