@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "Website & Online Store Prices in Egypt | BARQ STUDIO Packages",
   description:
-    "BARQ STUDIO listed prices: a starter website or store from 7,500 EGP, a full online store at 14,000 EGP, business systems from 25,000 EGP, and monthly maintenance plans.",
+    "BARQ STUDIO listed prices: a starter website or store from 7,500 EGP, a full online store at 14,000 EGP, business systems from 35,000 EGP, and monthly maintenance plans.",
   path: "/pricing",
   absoluteTitle: true,
   keywords: [

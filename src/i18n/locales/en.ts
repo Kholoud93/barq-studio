@@ -312,6 +312,8 @@ const en = {
     duration: "Time",
     choose: "Ask about this package",
     recommended: "Our most requested",
+    examples: "Like",
+    terms: "30% deposit, the rest on delivery · The site and domain are yours · Free edits after delivery",
     maintenanceTitle: "Barq with you",
     maintenanceDescription:
       "A fixed monthly plan instead of paying for every edit after delivery.",

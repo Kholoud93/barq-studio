@@ -20,6 +20,8 @@ export interface PricingPackage {
   duration: string;
   durationAr: string;
   highlighted: boolean;
+  /** Real work this package is like, linked to its portfolio page. */
+  examples: { slug: string; name: string; nameAr: string }[];
 }
 
 export interface MaintenanceTier {
@@ -59,6 +61,7 @@ export const pricingPackages: PricingPackage[] = [
     duration: "About a week",
     durationAr: "حوالي أسبوع",
     highlighted: false,
+    examples: [],
   },
   {
     id: "store",
@@ -87,12 +90,13 @@ export const pricingPackages: PricingPackage[] = [
     duration: "2 to 3 weeks",
     durationAr: "أسبوعين لـ 3",
     highlighted: true,
+    examples: [{ slug: "knot-by-passant", name: "Knot by Passant", nameAr: "Knot by Passant" }],
   },
   {
     id: "system",
     name: "A system for your work",
     nameAr: "نظام لشغلك",
-    price: 25000,
+    price: 35000,
     from: true,
     forWho: "Work that has outgrown Excel.",
     forWhoAr: "شغل كبر على الإكسيل.",
@@ -115,6 +119,10 @@ export const pricingPackages: PricingPackage[] = [
     duration: "Depends on scope, after a discovery session",
     durationAr: "حسب النطاق، بعد جلسة فهم",
     highlighted: false,
+    examples: [
+      { slug: "eyadix", name: "Eyadix", nameAr: "Eyadix" },
+      { slug: "nazzamha", name: "Nazzamha", nameAr: "نظّمها" },
+    ],
   },
 ];
 
@@ -140,8 +148,8 @@ export const maintenanceTiers: MaintenanceTier[] = [
   {
     id: "maintenance-store",
     price: 1200,
-    appliesTo: "With the store or the system",
-    appliesToAr: "مع المتجر أو النظام",
+    appliesTo: "With the Store that sells package",
+    appliesToAr: "مع باقة متجر يبيع",
     included: [
       "Everything above, with up to 15 edits a month",
       "Dashboard server cost included",
@@ -156,6 +164,12 @@ export const maintenanceTiers: MaintenanceTier[] = [
     ],
   },
 ];
+
+/** Systems vary in size, users and servers, so their monthly plan is quoted. */
+export const systemMaintenance = {
+  en: "Maintenance for a system is quoted on its size, users and servers.",
+  ar: "صيانة الأنظمة بعرض سعر حسب حجم النظام وعدد المستخدمين والسيرفرات.",
+};
 
 export const maintenanceNotIncluded = {
   en: "New pages or features, a redesign, and ads are quoted separately. Unused edits don't roll over to the next month.",

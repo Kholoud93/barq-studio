@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Check, MessageCircle, Minus } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/animated-section";
 import { GradientText } from "@/components/shared/gradient-text";
@@ -13,6 +14,7 @@ import {
   maintenanceTiers,
   pricingFaqs,
   pricingPackages,
+  systemMaintenance,
 } from "@/data/pricing";
 import { getWhatsAppUrl } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
@@ -61,7 +63,9 @@ export function PricingContent() {
                 key={pkg.id}
                 className={cn(
                   "flex flex-col rounded-2xl border bg-card p-6 sm:p-8 rtl:text-right",
-                  pkg.highlighted ? "border-primary" : "border-border dark:border-primary/15"
+                  pkg.highlighted
+                    ? "order-first border-primary lg:order-none"
+                    : "border-border dark:border-primary/15"
                 )}
               >
                 {pkg.highlighted && (
@@ -106,6 +110,23 @@ export function PricingContent() {
                   ))}
                 </ul>
 
+                {pkg.examples.length > 0 && (
+                  <p className="mt-5 text-sm text-muted-foreground">
+                    {t.pricing.examples}{" "}
+                    {pkg.examples.map((example, index) => (
+                      <span key={example.slug}>
+                        {index > 0 && (isAr ? " و" : " and ")}
+                        <Link
+                          href={`/portfolio/${example.slug}`}
+                          className="font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                          {isAr ? example.nameAr : example.name}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+
                 <dl className="mt-6 space-y-2 border-t border-border pt-5 text-sm">
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted-foreground">{t.pricing.duration}</dt>
@@ -132,6 +153,9 @@ export function PricingContent() {
             );
           })}
         </div>
+        <p className="mx-auto mt-8 max-w-3xl px-4 text-center text-sm text-foreground/90">
+          {t.pricing.terms}
+        </p>
       </AnimatedSection>
 
       <AnimatedSection id="maintenance" className="py-16 sm:py-20">
@@ -167,6 +191,9 @@ export function PricingContent() {
             ))}
           </div>
           <p className="mt-6 text-center text-sm text-foreground">{t.pricing.yearly}</p>
+          <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-foreground/90">
+            {isAr ? systemMaintenance.ar : systemMaintenance.en}
+          </p>
           <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
             {isAr ? maintenanceNotIncluded.ar : maintenanceNotIncluded.en}
           </p>
