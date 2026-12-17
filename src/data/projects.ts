@@ -56,16 +56,25 @@ export const projects: Project[] = [
       "Knot by Passant sells handmade macrame pieces in Egypt. We built her online store: a full catalog, a page for every product, and a dashboard where she adds products herself.",
     descriptionAr:
       "Knot by Passant براند مكرمية هاند ميد في مصر. عملنا لها متجر أونلاين: كتالوج كامل، صفحة لكل منتج، ولوحة تحكم بتضيف منها المنتجات بنفسها.",
-    // TODO(kholoud): how orders and prices were handled before the site (from Passant). Hidden on the page while empty.
-    challenge: "",
-    challengeAr: "",
+    // From Passant's words in the Knot before/after Reel.
+    challenge:
+      "Before the site, every order came through WhatsApp and Facebook.",
+    challengeAr:
+      "قبل الموقع، كل أوردر كان على الواتساب والفيسبوك.",
     solution:
       "An online store with a catalog and a page for every product, on its own domain, knotbypassant.com, plus a dashboard where Passant adds and edits products without needing us.",
     solutionAr:
       "متجر أونلاين بكتالوج وصفحة لكل منتج، على دومين خاص بيه knotbypassant.com، ولوحة تحكم بسنت بتضيف منها المنتجات وتعدلها من غير ما تحتاجنا.",
-    // TODO(kholoud): one real number from Passant (orders from the site, or time saved answering price questions). Hidden while empty.
-    results: [],
-    resultsAr: [],
+    // From Passant's words in the Reel.
+    // TODO(kholoud): add one real number from Passant (orders from the site, or time saved) when she has it.
+    results: [
+      "Anyone who wants to browse can browse on their own.",
+      "Anyone who wants to buy chooses and orders on their own.",
+    ],
+    resultsAr: [
+      "اللي عايز يتفرج بيتفرج لوحده.",
+      "واللي عايز يشتري بيختار ويطلب لوحده.",
+    ],
     technologies: ["React", "Vite", "Node.js", "Supabase"],
     services: ["ecommerce-development", "web-development", "ui-ux-design"],
     featured: true,
@@ -77,8 +86,12 @@ export const projects: Project[] = [
     caseStudy: {
       duration: "About a week",
       durationAr: "حوالي أسبوع",
-      // TODO(kholoud): Passant's quote, with her permission. Hidden while null.
-      quote: null,
+      quote: {
+        text: "The website made things easier.",
+        textAr: "الويبسايت سهّل الموضوع.",
+        author: "Passant, owner of Knot by Passant",
+        authorAr: "بسنت، صاحبة Knot by Passant",
+      },
     },
     gallery: [
         "/projects/knot-by-passant-category.jpg",
