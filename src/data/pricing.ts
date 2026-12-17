@@ -207,6 +207,14 @@ export const pricingFaqs: ServiceFaq[] = [
     answerAr: "ملكك انت. الموقع والدومين بيفضلوا ملكك، حتى لو لغيت الباقة الشهرية.",
   },
   {
+    question: "Who renews the domain after the first year?",
+    questionAr: "مين بيجدد الدومين بعد أول سنة؟",
+    answer:
+      "The first year is included in every package, and the domain is registered in your name. After that, renewal is included in «Barq with you». Without the plan, you renew it yourself, usually 600 to 1,200 EGP a year.",
+    answerAr:
+      "أول سنة جوه سعر الباقة، والدومين بيتسجّل باسمك. بعد كده التجديد جوه باقة «برق معاك». ولو مش مشترك فيها، بتجدده بنفسك، وده غالبًا من 600 لـ 1,200 ج في السنة.",
+  },
+  {
     question: "What happens after delivery?",
     questionAr: "إيه اللي بيحصل بعد التسليم؟",
     answer:
