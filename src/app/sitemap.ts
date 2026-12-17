@@ -69,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteConfig.url}/portfolio/${project.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: 0.75,
+    priority: project.kind === "client" ? 0.85 : 0.75,
   }));
 
   const blogPages = blogPosts.map((post) => ({

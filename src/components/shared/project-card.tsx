@@ -43,12 +43,18 @@ export function ProjectCard({
               priority={priority}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent dark:from-black/70 dark:via-black/20 dark:to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 rtl:text-right">
+            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 rtl:flex-row-reverse">
               <Badge
                 variant="outline"
                 className="border-primary/30 bg-card/95 text-primary backdrop-blur-sm dark:bg-black/40"
               >
                 {localized.localizedCategory}
+              </Badge>
+              <Badge
+                variant="outline"
+                className="border-border bg-card/95 text-foreground/80 backdrop-blur-sm dark:border-white/15 dark:bg-black/40 dark:text-white/80"
+              >
+                {localized.localizedKind}
               </Badge>
             </div>
           </div>

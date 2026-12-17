@@ -8,6 +8,9 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle,
+  Clock,
+  ExternalLink,
+  MessageCircle,
   Sparkles,
   Tag,
 } from "lucide-react";
@@ -22,6 +25,7 @@ import { getAdjacentProjects, getRelatedProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { useApp } from "@/providers/app-provider";
 import { localizeProject } from "@/lib/projects-i18n";
+import { getWhatsAppUrl } from "@/lib/metadata";
 import type { Project } from "@/data/projects";
 
 const ContactCTA = dynamic(
@@ -45,6 +49,11 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
   const prevLocalized = prev ? localizeProject(prev, locale) : null;
   const nextLocalized = next ? localizeProject(next, locale) : null;
   const hasResults = localized.localizedResults.length > 0;
+  const isClient = project.kind === "client";
+  const showCta = isClient || project.kind === "product";
+  const caseStudy = project.caseStudy;
+  const quote = caseStudy?.quote ?? null;
+  const hasChallenge = localized.localizedChallenge.trim().length > 0;
 
   const relatedServiceLabels = project.services
     .map((slug) => services.find((service) => service.slug === slug))
@@ -143,23 +152,56 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
                   <Sparkles className="h-3.5 w-3.5" />
                   {t.projects.overview}
                 </p>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                  {t.projects.challenge}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  {localized.localizedChallenge}
-                </p>
+                {hasChallenge && (
+                  <>
+                    <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+                      {isClient ? t.projects.before : t.projects.challenge}
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                      {localized.localizedChallenge}
+                    </p>
+                  </>
+                )}
               </div>
               <div>
                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                  {t.projects.solution}
+                  {isClient ? t.projects.built : t.projects.solution}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   {localized.localizedSolution}
                 </p>
               </div>
+              {caseStudy && (
+                <div>
+                  <h2 className="inline-flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl rtl:flex-row-reverse">
+                    <Clock className="h-6 w-6 text-primary" />
+                    {t.projects.duration}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                    {isAr ? caseStudy.durationAr : caseStudy.duration}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {project.gallery.map((src) => (
+                <div
+                  key={src}
+                  className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-primary/15"
+                >
+                  <Image
+                    src={src}
+                    alt={localized.localizedTitle}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </AnimatedSection>
 
@@ -228,6 +270,62 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
           </div>
         </div>
       </AnimatedSection>
+
+      {showCta && (
+        <AnimatedSection className="py-20 sm:py-28">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            {quote && (
+              <figure className="mb-14 rounded-[1.75rem] border border-primary/15 bg-card/50 p-8 sm:p-10 rtl:text-right">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                  {t.projects.clientWords}
+                </p>
+                <blockquote className="mt-4 text-xl leading-relaxed text-foreground sm:text-2xl">
+                  {isAr ? quote.textAr : quote.text}
+                </blockquote>
+                <figcaption className="mt-5 text-sm text-muted-foreground">
+                  {isAr ? quote.authorAr : quote.author}
+                </figcaption>
+              </figure>
+            )}
+            <div className="text-center">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                {t.projects.ctaTitle}
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                {t.projects.ctaDescription}
+              </p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row rtl:sm:flex-row-reverse">
+                <Button asChild size="lg">
+                  <a
+                    href={getWhatsAppUrl(
+                      t.projects.ctaMessage.replace("{project}", localized.localizedTitle)
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rtl:flex-row-reverse"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {t.projects.ctaButton}
+                  </a>
+                </Button>
+                {project.externalUrl && (
+                  <Button asChild variant="outline" size="lg">
+                    <a
+                      href={project.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rtl:flex-row-reverse"
+                    >
+                      {t.projects.visitSite}
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+        </AnimatedSection>
+      )}
 
       <section className="border-y border-primary/10">
         <div className="mx-auto grid max-w-7xl sm:grid-cols-2">

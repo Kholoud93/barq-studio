@@ -213,6 +213,69 @@ export function ServiceJsonLd({
   );
 }
 
+/** A real project page: the work (CreativeWork) and, for client work, the service Barq provided. */
+export function CaseStudyJsonLd({
+  name,
+  description,
+  url,
+  image,
+  about,
+  aboutUrl,
+  year,
+  serviceType,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  image: string;
+  about: string;
+  aboutUrl?: string;
+  year: string;
+  /** Adds the Service Barq provided; leave out for Barq's own products. */
+  serviceType?: string;
+}) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name,
+        description,
+        url,
+        image,
+        dateCreated: year,
+        inLanguage: ["ar", "en"],
+        creator: { "@id": `${siteConfig.url}/#organization` },
+        about: {
+          "@type": "Organization",
+          name: about,
+          ...(aboutUrl ? { url: aboutUrl } : {}),
+        },
+      },
+      ...(serviceType
+        ? [
+            {
+              "@type": "Service",
+              name: `${serviceType} for ${about}`,
+              serviceType,
+              provider: { "@id": `${siteConfig.url}/#organization` },
+              areaServed: { "@type": "Country", name: "Egypt" },
+              subjectOf: { "@id": `${url}#work` },
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
 export function ServiceFaqJsonLd({ faqs: serviceFaqs }: { faqs: ServiceFaq[] }) {
   if (serviceFaqs.length === 0) return null;
 

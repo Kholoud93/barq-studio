@@ -11,7 +11,7 @@ import { ProjectCard } from "@/components/shared/project-card";
 import { useApp } from "@/providers/app-provider";
 import { matchesProjectFilter, type ProjectFilter } from "@/lib/project-filters";
 import { cn } from "@/lib/utils";
-import type { Project } from "@/data/projects";
+import { isRealProject, type Project } from "@/data/projects";
 
 const ContactCTA = dynamic(
   () =>
@@ -37,6 +37,30 @@ export function PortfolioContent({ projects }: PortfolioContentProps) {
   ];
 
   const filtered = projects.filter((project) => matchesProjectFilter(project, filter));
+  const realWork = filtered.filter(isRealProject);
+  const concepts = filtered.filter((project) => !isRealProject(project));
+
+  const renderGrid = (items: Project[], featureFirst: boolean) => (
+    <LayoutGroup>
+      <motion.div layout className="grid gap-6 sm:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {items.map((project, index) => (
+            <motion.div
+              key={project.slug}
+              layout
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35, delay: index * 0.04 }}
+              className={cn(featureFirst && index === 0 && filter === "all" && "sm:col-span-2")}
+            >
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </LayoutGroup>
+  );
 
   return (
     <>
@@ -84,8 +108,8 @@ export function PortfolioContent({ projects }: PortfolioContentProps) {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge={t.projects.badge}
-            title={t.projects.caseStudies}
-            description={t.projects.caseDescription}
+            title={t.projects.realWorkTitle}
+            description={t.projects.realWorkDescription}
           />
 
           <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
@@ -113,25 +137,17 @@ export function PortfolioContent({ projects }: PortfolioContentProps) {
             ))}
           </div>
 
-          <LayoutGroup>
-            <motion.div layout className="grid gap-6 sm:grid-cols-2">
-              <AnimatePresence mode="popLayout">
-                {filtered.map((project, index) => (
-                  <motion.div
-                    key={project.slug}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.35, delay: index * 0.04 }}
-                    className={cn(index === 0 && filter === "all" && "sm:col-span-2")}
-                  >
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          </LayoutGroup>
+          {realWork.length > 0 && <div className="mb-20">{renderGrid(realWork, false)}</div>}
+
+          {concepts.length > 0 && (
+            <>
+              <SectionHeader
+                title={t.projects.conceptsTitle}
+                description={t.projects.caseDescription}
+              />
+              {renderGrid(concepts, true)}
+            </>
+          )}
         </div>
       </AnimatedSection>
 

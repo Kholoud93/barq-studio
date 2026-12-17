@@ -1,4 +1,18 @@
-export type ProjectKind = "selected" | "concept" | "demo";
+export type ProjectKind = "client" | "product" | "selected" | "concept" | "demo";
+
+export interface ProjectQuote {
+  text: string;
+  textAr: string;
+  author: string;
+  authorAr: string;
+}
+
+/** Extra content for real client case studies. Leave a value null until it is confirmed. */
+export interface CaseStudy {
+  duration: string;
+  durationAr: string;
+  quote: ProjectQuote | null;
+}
 
 export interface Project {
   slug: string;
@@ -20,9 +34,97 @@ export interface Project {
   services: string[];
   featured: boolean;
   image: string;
+  /** Live site of the project. */
+  externalUrl?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Real screenshots shown under the overview on the detail page. */
+  gallery?: string[];
+  caseStudy?: CaseStudy;
 }
 
 export const projects: Project[] = [
+  {
+    slug: "knot-by-passant",
+    title: "Knot by Passant",
+    titleAr: "Knot by Passant",
+    category: "E-commerce",
+    categoryAr: "تجارة إلكترونية",
+    kind: "client",
+    year: "2026",
+    description:
+      "Knot by Passant sells handmade macrame pieces in Egypt. We built her online store: a full catalog, a page for every product, and a dashboard where she adds products herself.",
+    descriptionAr:
+      "Knot by Passant براند مكرمية هاند ميد في مصر. عملنا لها متجر أونلاين: كتالوج كامل، صفحة لكل منتج، ولوحة تحكم بتضيف منها المنتجات بنفسها.",
+    // TODO(kholoud): how orders and prices were handled before the site (from Passant). Hidden on the page while empty.
+    challenge: "",
+    challengeAr: "",
+    solution:
+      "An online store with a catalog and a page for every product, on its own domain, knotbypassant.com, plus a dashboard where Passant adds and edits products without needing us.",
+    solutionAr:
+      "متجر أونلاين بكتالوج وصفحة لكل منتج، على دومين خاص بيه knotbypassant.com، ولوحة تحكم بسنت بتضيف منها المنتجات وتعدلها من غير ما تحتاجنا.",
+    // TODO(kholoud): one real number from Passant (orders from the site, or time saved answering price questions). Hidden while empty.
+    results: [],
+    resultsAr: [],
+    technologies: ["React", "Vite", "Node.js", "Supabase"],
+    services: ["ecommerce-development", "web-development", "ui-ux-design"],
+    featured: true,
+    image: "/projects/knot-by-passant.jpg",
+    externalUrl: "https://knotbypassant.com",
+    seoTitle: "Knot by Passant online store | Client project by BARQ STUDIO",
+    seoDescription:
+      "How BARQ STUDIO built the Knot by Passant handmade macrame store in Egypt in about a week: product catalog, product pages, own domain and an admin dashboard.",
+    caseStudy: {
+      duration: "About a week",
+      durationAr: "حوالي أسبوع",
+      // TODO(kholoud): Passant's quote, with her permission. Hidden while null.
+      quote: null,
+    },
+    gallery: [
+        "/projects/knot-by-passant-category.jpg",
+        "/projects/knot-by-passant-product.jpg",
+        "/projects/knot-by-passant-custom-order.jpg",
+        "/projects/knot-by-passant-admin.jpg",
+        "/projects/knot-by-passant-admin-edit.jpg",
+    ],
+  },
+  {
+    slug: "eyadix",
+    title: "Eyadix",
+    titleAr: "Eyadix",
+    category: "Clinic Management",
+    categoryAr: "إدارة عيادات",
+    kind: "product",
+    year: "2026",
+    description:
+      "A clinic system we built ourselves: appointments, patients, records and billing, one-tap WhatsApp reminders, and free setup.",
+    descriptionAr:
+      "نظام عيادات عملناه بنفسنا: المواعيد والمرضى والسجلات والفوترة، تذكير المريض على واتساب بضغطة واحدة، والتجهيز علينا ببلاش.",
+    challenge:
+      "Many clinics still run appointments on paper, WhatsApp and phone calls, so reminders and follow-ups get missed.",
+    challengeAr:
+      "عيادات كتير لسه بتمشّي المواعيد على ورق وواتساب ومكالمات، فالتذكير والمتابعة بيضيعوا.",
+    solution:
+      "Appointments, patients, medical records, billing and online booking in one system, in Arabic and English. Reception sends a WhatsApp reminder with one tap, and we set up the clinic for free.",
+    solutionAr:
+      "المواعيد والمرضى والسجلات الطبية والفوترة والحجز أونلاين في سيستم واحد، بالعربي والإنجليزي. السكرتيرة بتبعت تذكير واتساب بضغطة، والتجهيز علينا ببلاش.",
+    results: [],
+    resultsAr: [],
+    technologies: ["React", "TypeScript", "Node.js", "MongoDB"],
+    services: ["crm-development", "web-development", "ui-ux-design"],
+    featured: true,
+    image: "/projects/eyadix.jpg",
+    externalUrl: "https://eyadix.app",
+    seoTitle: "Eyadix clinic management system | Product by BARQ STUDIO",
+    seoDescription:
+      "Eyadix is a clinic system built by BARQ STUDIO: appointments, patients, records, billing and online booking in Arabic and English, with one-tap WhatsApp reminders.",
+    gallery: [
+      "/projects/eyadix-appointments.jpg",
+      "/projects/eyadix-patients.jpg",
+      "/projects/eyadix-booking.jpg",
+      "/projects/eyadix-reports.jpg",
+    ],
+  },
   {
     slug: "crm-system",
     title: "Business CRM Platform",
@@ -191,8 +293,17 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+export function isRealProject(project: Project): boolean {
+  return project.kind === "client" || project.kind === "product";
+}
+
+/** Real work first, then featured concepts. */
 export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured);
+  const featured = projects.filter((p) => p.featured);
+  return [
+    ...featured.filter(isRealProject),
+    ...featured.filter((p) => !isRealProject(p)),
+  ];
 }
 
 export function getAdjacentProjects(slug: string): {
