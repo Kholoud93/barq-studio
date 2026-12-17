@@ -19,6 +19,42 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "ecommerce-store-cost-egypt-2027",
+    title: "How Much Does an Online Store Cost in Egypt in 2027?",
+    titleAr: "أسعار عمل متجر إلكتروني في مصر 2027",
+    description:
+      "What an online store costs in Egypt in 2027, what changes the price, the yearly costs people forget, and our listed prices.",
+    descriptionAr:
+      "عمل متجر إلكتروني في مصر بيتكلف كام في 2027، إيه اللي بيغيّر السعر، والمصاريف السنوية اللي ناس كتير بتنساها، وأسعارنا المعلنة.",
+    category: "E-commerce",
+    categoryAr: "تجارة إلكترونية",
+    publishedAt: "2026-12-17",
+    readingTime: 5,
+    image: "/projects/knot-by-passant.jpg",
+    relatedServices: ["ecommerce-development", "web-development"],
+    keywords: [
+      "سعر متجر إلكتروني في مصر",
+      "تكلفة عمل متجر إلكتروني 2027",
+      "اسعار تصميم متجر الكتروني",
+      "online store cost Egypt",
+    ],
+    linksToPricing: true,
+    content: [
+      "In Egypt, a store built by a studio usually costs somewhere between about 8,000 and 80,000 EGP. The range is wide because \"an online store\" can mean very different things.",
+      "Three things move the price most: how many products you have and whether you add them yourself, how customers pay (cash on delivery, or online payment with a gateway), and whether you need a dashboard to manage orders and stock.",
+      "Then there are yearly costs that quotes often leave out: renewing the domain, usually 600 to 1,200 EGP a year, hosting, and any platform subscription. Ask about year two before you sign, not only year one.",
+      "A small store that takes orders on WhatsApp can be live in about a week. A store with a cart, shipping zones and a dashboard takes two to three weeks.",
+      "At Barq we list our prices: a starter store from 7,500 EGP including the first-year domain, and a full store with a dashboard at 14,000 EGP. The Knot by Passant store is a real example of what that looks like.",
+    ],
+    contentAr: [
+      "في مصر، المتجر اللي بتعمله شركة بيتكلف غالبًا من حوالي 8,000 لحد 80,000 جنيه. الفرق كبير لأن «متجر إلكتروني» ممكن يبقى حاجات مختلفة جدًا.",
+      "تلات حاجات بتحرك السعر أكتر من أي حاجة: عدد المنتجات وهل انت اللي هتضيفها، العميل هيدفع إزاي (كاش عند الاستلام ولا دفع أونلاين ببوابة دفع)، وهل محتاج لوحة تحكم تتابع منها الأوردرات والمخزون.",
+      "وفيه مصاريف سنوية ناس كتير ما بتاخدش بالها منها: تجديد الدومين، وغالبًا من 600 لـ 1,200 جنيه في السنة، والاستضافة، وأي اشتراك في منصة. اسأل عن السنة التانية قبل ما تمضي، مش السنة الأولى بس.",
+      "متجر صغير الطلب فيه بيوصل على الواتساب ممكن ينزل في حوالي أسبوع. ومتجر بسلة ومناطق شحن ولوحة تحكم بياخد من أسبوعين لـ 3.",
+      "في برق أسعارنا معلنة: متجر صغير من 7,500 جنيه وفيه دومين أول سنة، ومتجر كامل بلوحة تحكم بـ 14,000 جنيه. ومتجر Knot by Passant مثال حقيقي على شكل الشغل ده.",
+    ],
+  },
+  {
     slug: "choose-right-technology-business-website",
     title: "How to Choose the Right Technology for Your Business Website",
     titleAr: "كيف تختار التقنية المناسبة لموقع شركتك",

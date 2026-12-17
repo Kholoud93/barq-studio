@@ -11,6 +11,7 @@ const en = {
     startProject: "Start a Project",
   },
   hero: {
+    proof: "The Knot by Passant store was built in about a week",
     brand: "BARQ STUDIO",
     label: "SOFTWARE DEVELOPMENT COMPANY IN EGYPT",
     line1: "Your store and your system in one place,",
@@ -220,10 +221,11 @@ const en = {
     ],
   },
   commitment: {
+    quoteLink: "See the project",
     badge: "Our Commitment",
     title: "Real people. Real results.",
     description:
-      "Authentic reviews will appear here once available. Until then, this is how we work with every client.",
+      "What a real client told us, and how we work with every client.",
     items: [
       {
         title: "Honest Scoping",
