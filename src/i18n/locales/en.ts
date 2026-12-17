@@ -12,11 +12,11 @@ const en = {
   hero: {
     brand: "BARQ STUDIO",
     label: "SOFTWARE DEVELOPMENT COMPANY IN EGYPT",
-    line1: "Ship faster.",
-    line2: "Hit harder.",
+    line1: "Your store and your system in one place,",
+    line2: "not in WhatsApp and Excel",
     lead: "Software development company in Egypt.",
     description:
-      "BARQ STUDIO — Turn Ideas Into Reality. We build digital products that help businesses grow and achieve their goals.",
+      "We build online stores and business systems for small businesses in Egypt. Listed prices, and a small store ships in about a week.",
     services:
       "Web platforms, mobile apps, e-commerce, custom CRM systems, UI/UX design, and AI automation for growing businesses in Egypt.",
     cta1: "Start Your Project",

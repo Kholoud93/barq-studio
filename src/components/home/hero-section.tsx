@@ -72,7 +72,7 @@ export function HeroSection() {
             className="mt-5 text-[2.35rem] font-bold leading-[1.05] tracking-tight text-foreground sm:mt-6 sm:text-6xl lg:text-[4.25rem] lg:leading-[0.98]"
           >
             <span className="block">{t.hero.line1}</span>
-            <GradientText as="span" className="block">
+            <GradientText as="span" className="block pb-[0.15em]">
               {t.hero.line2}
             </GradientText>
           </motion.h1>
