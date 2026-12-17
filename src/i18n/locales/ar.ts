@@ -298,6 +298,8 @@ const ar: TranslationKeys = {
     duration: "المدة",
     choose: "اسأل عن الباقة دي",
     recommended: "الأكتر طلبًا",
+    examples: "زي",
+    terms: "30% مقدم والباقي بعد الاستلام · الموقع والدومين ملكك · تعديلات مجانية بعد التسليم",
     maintenanceTitle: "برق معاك",
     maintenanceDescription:
       "اشتراك شهري ثابت بدل ما كل تعديل بعد التسليم يبقى حساب لوحده.",
