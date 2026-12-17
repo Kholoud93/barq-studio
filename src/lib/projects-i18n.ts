@@ -23,7 +23,15 @@ export function localizeProject(project: Project, locale: Locale): LocalizedProj
     localizedSolution: isAr ? project.solutionAr : project.solution,
     localizedResults: isAr ? project.resultsAr : project.results,
     localizedKind:
-      project.kind === "concept"
+      project.kind === "client"
+        ? isAr
+          ? "مشروع لعميل"
+          : "Client project"
+        : project.kind === "product"
+          ? isAr
+            ? "منتج من برق"
+            : "Product by Barq"
+          : project.kind === "concept"
         ? isAr
           ? "مشروع مفهوم"
           : "Concept Project"
