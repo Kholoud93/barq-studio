@@ -139,6 +139,43 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "nazzamha",
+    title: "Nazzamha",
+    titleAr: "نظّمها",
+    category: "Booking & Business Management",
+    categoryAr: "حجز وإدارة أنشطة",
+    kind: "product",
+    year: "2026",
+    description:
+      "One booking and management system for any business that sells time: tutoring centers, law firms, gyms, coaches and salons.",
+    descriptionAr:
+      "نظام حجز وإدارة واحد لأي نشاط بيبيع وقته: سناتر، مكاتب محاماة، جيمات، مدربين وصالونات.",
+    challenge:
+      "Centers and offices run bookings, payments and follow-ups across notebooks, WhatsApp and spreadsheets, and most systems only speak one specialty's language.",
+    challengeAr:
+      "السناتر والمكاتب بتمشّي الحجوزات والفلوس والمتابعة على كشاكيل وواتساب وشيتات، وأغلب الأنظمة معمولة لتخصص واحد بس.",
+    solution:
+      "One system that takes each business's own words (teacher, lawyer, coach…): a week calendar, groups and attendance, clients, payments and what's owed, reports, a staff team with roles, and a public booking page, in Arabic and English.",
+    solutionAr:
+      "سيستم واحد بيتكلم بكلمات كل نشاط (مدرس، محامي، مدرب…): جدول الأسبوع، المجموعات والحضور، العملاء، المدفوعات واللي عليهم فلوس، التقارير، فريق عمل بصلاحيات، وصفحة حجز أونلاين، بالعربي والإنجليزي.",
+    results: [],
+    resultsAr: [],
+    technologies: ["React", "TypeScript", "Node.js", "MongoDB"],
+    services: ["crm-development", "web-development", "ui-ux-design"],
+    featured: true,
+    image: "/projects/nazzamha-cover.jpg",
+    // TODO: add externalUrl once the live domain is confirmed.
+    seoTitle: "Nazzamha booking and management system | Product by BARQ STUDIO",
+    seoDescription:
+      "Nazzamha is a booking and management system by BARQ STUDIO for centers, law firms, gyms and coaches: calendar, attendance, payments, reports and online booking in Arabic and English.",
+    gallery: [
+      "/projects/nazzamha-law.jpg",
+      "/projects/nazzamha-calendar.jpg",
+      "/projects/nazzamha-payments.jpg",
+      "/projects/nazzamha-booking.jpg",
+    ],
+  },
+  {
     slug: "crm-system",
     title: "Business CRM Platform",
     titleAr: "منصة CRM للأعمال",
