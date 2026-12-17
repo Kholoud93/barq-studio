@@ -69,8 +69,17 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
         </div>
 
         <div className="mt-10 space-y-5 text-base leading-relaxed text-muted-foreground rtl:text-right">
-          {content.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+          {content.map((paragraph, index) => (
+            <div key={paragraph.slice(0, 48)}>
+              <p>{paragraph}</p>
+              {index === 0 && post.linksToPricing && (
+                <p className="mt-5">
+                  <Link href="/pricing" className="font-medium text-primary hover:underline">
+                    {t.pricing.articleLink}
+                  </Link>
+                </p>
+              )}
+            </div>
           ))}
         </div>
 
